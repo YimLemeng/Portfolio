@@ -124,10 +124,10 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
             <div className={styles.langItem}>
               <div className={styles.langHeader}>
                 <span>{isKhmer ? 'ភាសាអង់គ្លេស' : 'English (Working)'}</span>
-                <span className={styles.langLevel}>65%</span>
+                <span className={styles.langLevel}>70%</span>
               </div>
               <div className={styles.barTrack}>
-                <div className={styles.barFill} style={{ width: '65%' }} />
+                <div className={styles.barFill} style={{ width: '70%' }} />
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
           <header className={styles.header}>
             <h1 className={styles.name}>{isKhmer ? 'យឹម លីម៉េង' : 'YIM LEMENG'}</h1>
             <h2 className={styles.jobTitle}>
-              JAVA BACKEND DEVELOPER
+              Software Developer Internship
             </h2>
             <p className={styles.summaryText}>
               {isKhmer
