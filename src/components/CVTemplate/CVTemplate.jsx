@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { Mail, Phone, MapPin, Globe } from 'lucide-react';
-import { Github, Linkedin } from '../Icons/Icons';
+import { Github } from '../Icons/Icons';
 import profilePhoto from '../../assets/Meng.png';
 import styles from './CVTemplate.module.css';
 
@@ -41,17 +41,6 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
                   className={styles.contactLink}
                 >
                   github.com/YimLemeng
-                </a>
-              </li>
-              <li className={styles.contactItem}>
-                <span className={styles.iconBox}><Linkedin size={13} /></span>
-                <a
-                  href="https://www.linkedin.com/in/yim-lemeng-06436b343/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${styles.contactLink} ${styles.portfolioText}`}
-                >
-                  linkedin.com/in/<br />yim-lemeng-06436b343
                 </a>
               </li>
               <li className={styles.contactItem}>
@@ -177,7 +166,7 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
             <p className={styles.summaryText}>
               {isKhmer
                 ? 'និស្សិតឆ្នាំទី ៣(ឆមាសទី ២) ផ្នែក IT ដែលមានចំណង់ចំណូលចិត្តខ្ពស់លើការអភិវឌ្ឍ Backend និង Desktop Applications។ មានមូលដ្ឋានគ្រឹះលើ Java (Spring Boot) និង C# (.NET WinForms) ជាមួយបទពិសោធន៍ជាក់ស្តែងក្នុងការរចនា Database (SQL Server, PostgreSQL) និង RESTful APIs។ ត្រៀមខ្លួនជាស្រេចក្នុងការចូលរួមចំណែកបង្កើត Software ប្រកបដោយគុណភាពខ្ពស់។'
-                : 'Dedicated Year 3(semester 2) IT student specializing in Backend and Desktop Application Development. Practical foundation in Java (Spring Boot), C# (.NET WinForms), and relational databases (SQL Server, PostgreSQL). Passionate about building clean, well-architected software solutions and eager to contribute to innovative engineering teams.'}
+                : 'Dedicated third-year (semester 2) IT student specializing in Backend and Desktop Application Development. Practical foundation in Java (Spring Boot), C# (.NET WinForms), and relational databases (SQL Server, PostgreSQL). Passionate about building clean, well-architected software solutions and eager to contribute to innovative engineering teams.'}
             </p>
           </header>
 
