@@ -14,39 +14,32 @@ export default function About() {
       <div className="container">
         <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
 
-        <div className={styles.contentGrid}>
-          {/* Detailed Biography & Career Objectives */}
-          <div className={styles.bioColumn}>
-            <h3 className={styles.subHeading}>{t.about.whoIAm}</h3>
-            <p className={styles.paragraph}>
-              {t.about.paragraph1}
-            </p>
-            <p className={styles.paragraph}>
-              {t.about.paragraph2}
-            </p>
-            
-            <h3 className={styles.subHeading}>{t.about.careerObjective}</h3>
-            <p className={styles.paragraph}>
-              {t.about.objectiveParagraph}
-            </p>
+        <div className={styles.bentoLayout}>
+          {/* Top Row: Two Balanced Bento Cards */}
+          <div className={styles.storyRow}>
+            <div className={`${styles.storyCard} ${styles.storyWide}`}>
+              <h3 className={styles.subHeading}>{t.about.whoIAm}</h3>
+              <p className={styles.paragraph}>{t.about.paragraph1}</p>
+              <p className={styles.paragraph}>{t.about.paragraph2}</p>
+            </div>
+
+            <div className={styles.storyCard}>
+              <h3 className={styles.subHeading}>{t.about.careerObjective}</h3>
+              <p className={styles.paragraph}>{t.about.objectiveParagraph}</p>
+            </div>
           </div>
 
-          {/* Cards showcasing core strengths */}
-          <div className={styles.valuesColumn}>
+          {/* Bottom Row: 4-Column Core Values Strip */}
+          <div className={styles.valuesRow}>
             {t.about.values.map((val, idx) => {
               const Icon = VALUE_ICONS[idx] || Code;
               return (
-                <div
-                  key={idx}
-                  className={`${styles.valueCard} glass`}
-                >
+                <div key={idx} className={styles.valueCard}>
                   <div className={styles.iconContainer}>
-                    <Icon size={24} />
+                    <Icon size={18} />
                   </div>
-                  <div className={styles.valueText}>
-                    <h4 className={styles.valueTitle}>{val.title}</h4>
-                    <p className={styles.valueDesc}>{val.desc}</p>
-                  </div>
+                  <h4 className={styles.valueTitle}>{val.title}</h4>
+                  <p className={styles.valueDesc}>{val.desc}</p>
                 </div>
               );
             })}

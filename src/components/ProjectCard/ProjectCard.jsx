@@ -1,5 +1,5 @@
-import React from 'react';
-import { ExternalLink, CheckCircle2, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, CheckCircle2, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { Github } from '../Icons/Icons';
 import { useLanguage } from '../../context/LanguageContext';
 import styles from './ProjectCard.module.css';
@@ -15,6 +15,7 @@ export default function ProjectCard({
   demoUrl,
 }) {
   const { t, language } = useLanguage();
+  const [showFeatures, setShowFeatures] = useState(false);
   const isFeatured = id === 'hr-payroll-system' || id === 'banking-system';
 
   return (
@@ -30,7 +31,7 @@ export default function ProjectCard({
         
         {isFeatured && (
           <div className={styles.featuredBadge}>
-            <Sparkles size={12} className={styles.sparkleIcon} />
+            <Sparkles size={11} className={styles.sparkleIcon} />
             <span>{language === 'km' ? 'គម្រោងស្នូល' : 'Featured'}</span>
           </div>
         )}
@@ -65,28 +66,52 @@ export default function ProjectCard({
 
       <div className={styles.content}>
         <h3 className={styles.title}>{title}</h3>
-        <p className={styles.description}>{description}</p>
-        
+        <p className={showFeatures ? styles.descriptionExpanded : styles.description}>
+          {description}
+        </p>
+
         {features.length > 0 && (
           <div className={styles.featuresSection}>
-            <h4 className={styles.featuresTitle}>{t.projects.keyFeatures}</h4>
-            <ul className={styles.featuresList}>
-              {features.map((feature, idx) => (
-                <li key={idx} className={styles.featureItem}>
-                  <CheckCircle2 size={15} className={styles.checkIcon} />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <button
+              type="button"
+              onClick={() => setShowFeatures((prev) => !prev)}
+              className={styles.featuresToggle}
+              aria-expanded={showFeatures}
+            >
+              <span className={styles.featuresTitle}>
+                {t.projects.keyFeatures} ({features.length})
+              </span>
+              {showFeatures ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </button>
+
+            {showFeatures && (
+              <ul className={styles.featuresList}>
+                {features.map((feature, idx) => (
+                  <li key={idx} className={styles.featureItem}>
+                    <CheckCircle2 size={14} className={styles.checkIcon} />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
         <div className={styles.tagsContainer}>
-          {tags.map((tag, index) => (
+          {tags.slice(0, showFeatures ? tags.length : 4).map((tag, index) => (
             <span key={index} className={styles.tag}>
               {tag}
             </span>
           ))}
+          {!showFeatures && tags.length > 4 && (
+            <button
+              type="button"
+              onClick={() => setShowFeatures(true)}
+              className={`${styles.tag} ${styles.moreTag}`}
+            >
+              +{tags.length - 4}
+            </button>
+          )}
         </div>
         
         <div className={styles.actions}>
@@ -97,7 +122,7 @@ export default function ProjectCard({
               rel="noopener noreferrer"
               className={styles.actionBtnSecondary}
             >
-              <Github size={15} /> <span>{t.projects.codeBtn}</span>
+              <Github size={14} /> <span>{t.projects.codeBtn}</span>
             </a>
           )}
           {demoUrl && (
@@ -108,7 +133,7 @@ export default function ProjectCard({
               className={styles.actionBtnPrimary}
             >
               <span>{t.projects.demoBtn}</span>
-              <ExternalLink size={15} />
+              <ExternalLink size={14} />
             </a>
           )}
         </div>

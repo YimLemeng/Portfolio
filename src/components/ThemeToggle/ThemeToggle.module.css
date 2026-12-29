@@ -19,7 +19,7 @@
 }
 
 .toggleBtn:hover {
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(59, 130, 246, 0.15);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   transform: scale(1.05);

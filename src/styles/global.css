@@ -66,7 +66,7 @@ ul {
 }
 
 ::selection {
-  background: rgba(212, 175, 55, 0.35);
+  background: rgba(59, 130, 246, 0.35);
   color: #ffffff;
 }
 
@@ -97,30 +97,30 @@ ul {
 }
 
 .section-padding {
-  padding: 110px 0;
+  padding: 86px 0;
 }
 
 @media (max-width: 768px) {
   .section-padding {
-    padding: 70px 0;
+    padding: 56px 0;
   }
 }
 
-/* Traditional Royal Gold Text Gradients */
+/* Modern Electric Blue & Cyan Text Gradients */
 .gradient-text {
-  background: linear-gradient(135deg, #fef08a 10%, #d4af37 55%, #b45309 100%);
+  background: linear-gradient(135deg, #f8fafc 15%, #93c5fd 58%, #22d3ee 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 [data-theme='light'] .gradient-text {
-  background: linear-gradient(135deg, #7c2d12 10%, #b4821a 60%, #d97706 100%);
+  background: linear-gradient(135deg, #09090b 15%, #2563eb 65%, #0891b2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-accent {
-  background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #d97706 100%);
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #22d3ee 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -131,38 +131,41 @@ ul {
   border: 1px solid var(--glass-border);
 }
 
-/* Next-Gen Bento Card Surface with Top Inset Highlight - GPU accelerated */
+/* Sleek Bento Card Surface - Linear / Vercel Style */
 .glass-panel {
+  position: relative;
   background: var(--card-gradient);
   border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-md), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-sm);
   border-radius: var(--border-radius-lg);
-  transition: all var(--transition-normal);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
   transform: translateZ(0);
 }
 
 .glass-panel:hover {
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-lg), 0 0 25px -5px var(--glow-color), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18), 0 8px 24px -8px var(--glow-color);
 }
 
-/* Background Traditional Kbach Diamond Lattice & Ambient Royal Glows - GPU Accelerated */
+/* Linear / Vercel Subtle Architectural Grid & Ambient Glows - GPU Accelerated */
 .grid-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(45deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-    linear-gradient(-45deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 50%, transparent 100%);
   pointer-events: none;
   transform: translate3d(0, 0, 0);
 }
 
 [data-theme='light'] .grid-bg {
   background-image:
-    linear-gradient(45deg, rgba(180, 130, 26, 0.055) 1px, transparent 1px),
-    linear-gradient(-45deg, rgba(180, 130, 26, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
 }
 
 .glow-orb-1,
@@ -181,8 +184,8 @@ ul {
   left: 15%;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle at center, var(--hero-gradient-1) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 70%);
-  filter: blur(35px);
+  background: radial-gradient(circle at center, var(--hero-gradient-1) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 70%);
+  filter: blur(40px);
 }
 
 .glow-orb-2 {
@@ -190,8 +193,8 @@ ul {
   right: 5%;
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle at center, var(--hero-gradient-2) 0%, rgba(153, 27, 27, 0.03) 45%, transparent 70%);
-  filter: blur(35px);
+  background: radial-gradient(circle at center, var(--hero-gradient-2) 0%, rgba(6, 182, 212, 0.03) 45%, transparent 70%);
+  filter: blur(40px);
 }
 
 .glow-orb-3 {
@@ -199,6 +202,6 @@ ul {
   left: 20%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle at center, var(--hero-gradient-3) 0%, rgba(180, 83, 9, 0.03) 45%, transparent 70%);
-  filter: blur(35px);
+  background: radial-gradient(circle at center, var(--hero-gradient-3) 0%, rgba(34, 211, 238, 0.03) 45%, transparent 70%);
+  filter: blur(40px);
 }

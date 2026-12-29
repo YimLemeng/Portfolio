@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
-import { Mail, Phone, MapPin, Globe } from 'lucide-react';
-import { Github } from '../Icons/Icons';
+import { Mail, Phone, MapPin, Globe, ExternalLink } from 'lucide-react';
+import { Github, Telegram } from '../Icons/Icons';
 import profilePhoto from '../../assets/Meng.png';
 import styles from './CVTemplate.module.css';
 
@@ -27,6 +27,17 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
               <li className={styles.contactItem}>
                 <span className={styles.iconBox}><Phone size={13} /></span>
                 <a href="tel:+85569232123" className={styles.contactLink}>+855 (69) 232-123</a>
+              </li>
+              <li className={styles.contactItem}>
+                <span className={styles.iconBox}><Telegram size={13} /></span>
+                <a
+                  href="https://t.me/YIM_LEMENG"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.contactLink}
+                >
+                  t.me/YIM_LEMENG
+                </a>
               </li>
               <li className={styles.contactItem}>
                 <span className={styles.iconBox}><Mail size={13} /></span>
@@ -77,18 +88,6 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
                 <span className={styles.personalLabel}>{isKhmer ? 'សញ្ជាតិ' : 'Nationality'}:</span>
                 <span className={styles.personalValue}>{isKhmer ? 'កម្ពុជា' : 'Cambodian'}</span>
               </div>
-              <div className={styles.personalRow}>
-                <span className={styles.personalLabel}>{isKhmer ? 'ជនជាតិ' : 'Ethnic'}:</span>
-                <span className={styles.personalValue}>{isKhmer ? 'ខ្មែរ' : 'Khmer'}</span>
-              </div>
-              <div className={styles.personalRow}>
-                <span className={styles.personalLabel}>{isKhmer ? 'សាសនា' : 'Religion'}:</span>
-                <span className={styles.personalValue}>{isKhmer ? 'ព្រះពុទ្ធ' : 'Buddhism'}</span>
-              </div>
-              <div className={styles.personalRow}>
-                <span className={styles.personalLabel}>{isKhmer ? 'កម្ពស់' : 'Height'}:</span>
-                <span className={styles.personalValue}>1.60 m</span>
-              </div>
               <div className={styles.personalPlace}>
                 <span className={styles.personalLabel}>{isKhmer ? 'ទីកន្លែងកំណើត' : 'Place of Birth'}:</span>
                 <span className={styles.personalPlaceVal}>
@@ -126,7 +125,7 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
             <h3 className={styles.sideTitle}>{isKhmer ? 'ជំនាញបច្ចេកទេស' : 'TECHNICAL SKILLS'}</h3>
             <div className={styles.skillGroup}>
               <h4 className={styles.skillLabel}>Backend</h4>
-              <p className={styles.skillDesc}>Java, Spring Boot, REST APIs, OOP</p>
+              <p className={styles.skillDesc}>Java, Spring Boot, Spring Security, JWT, REST APIs, OOP</p>
             </div>
             <div className={styles.skillGroup}>
               <h4 className={styles.skillLabel}>Desktop</h4>
@@ -134,7 +133,7 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
             </div>
             <div className={styles.skillGroup}>
               <h4 className={styles.skillLabel}>Database</h4>
-              <p className={styles.skillDesc}>SQL Server, PostgreSQL</p>
+              <p className={styles.skillDesc}>PostgreSQL, SQL Server, Flyway</p>
             </div>
             <div className={styles.skillGroup}>
               <h4 className={styles.skillLabel}>Tools</h4>
@@ -238,17 +237,38 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
                 <div className={styles.entryDot} />
                 <div className={styles.entryContent}>
                   <div className={styles.entryTopRow}>
-                    <h4 className={styles.entryRole}>
-                      <a
-                        href="https://hr-payroll.yimlemeng.workers.dev/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className={styles.projectTitleLink}
-                      >
-                        HR & Payroll System
-                      </a>
-                    </h4>
-                    <span className={styles.techBadge}>Spring Boot | React JS</span>
+                    <div className={styles.projectHeaderLeft}>
+                      <h4 className={styles.entryRole}>
+                        <a
+                          href="https://hr-payroll.yimlemeng.workers.dev/"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectTitleLink}
+                        >
+                          HR & Payroll System
+                        </a>
+                      </h4>
+                      <span className={styles.projectMetaLinks}>
+                        <a
+                          href="https://hr-payroll.yimlemeng.workers.dev/"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          Live Demo <ExternalLink size={8} />
+                        </a>
+                        <span className={styles.linkSep}>•</span>
+                        <a
+                          href="https://github.com/YimLemeng/HR-payroll-system"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          GitHub <ExternalLink size={8} />
+                        </a>
+                      </span>
+                    </div>
+                    <span className={styles.techBadge}>Spring Boot | PostgreSQL</span>
                   </div>
                   <p className={styles.entrySub}>
                     {isKhmer ? 'ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងបើកប្រាក់បៀវត្សរ៍ HR & Payroll System' : 'Web-Based HR, Attendance & Payroll System'}
@@ -268,17 +288,38 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
                 <div className={styles.entryDot} />
                 <div className={styles.entryContent}>
                   <div className={styles.entryTopRow}>
-                    <h4 className={styles.entryRole}>
-                      <a
-                        href="https://banking-system.yimlemeng.workers.dev"
-                        target="_blank"
-                        rel="noreferrer"
-                        className={styles.projectTitleLink}
-                      >
-                        Banking System
-                      </a>
-                    </h4>
-                    <span className={styles.techBadge}>Spring Boot | React JS</span>
+                    <div className={styles.projectHeaderLeft}>
+                      <h4 className={styles.entryRole}>
+                        <a
+                          href="https://banking-system.yimlemeng.workers.dev"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectTitleLink}
+                        >
+                          Banking System
+                        </a>
+                      </h4>
+                      <span className={styles.projectMetaLinks}>
+                        <a
+                          href="https://banking-system.yimlemeng.workers.dev"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          Live Demo <ExternalLink size={8} />
+                        </a>
+                        <span className={styles.linkSep}>•</span>
+                        <a
+                          href="https://github.com/YimLemeng/Banking-system"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          GitHub <ExternalLink size={8} />
+                        </a>
+                      </span>
+                    </div>
+                    <span className={styles.techBadge}>Spring Boot | PostgreSQL</span>
                   </div>
                   <p className={styles.entrySub}>
                     {isKhmer ? 'ប្រព័ន្ធគ្រប់គ្រងធនាគារ Core Banking Web Application' : 'Core Banking Web Application'}
@@ -298,17 +339,38 @@ const CVTemplate = forwardRef(({ language = 'en', isPreview = false }, ref) => {
                 <div className={styles.entryDot} />
                 <div className={styles.entryContent}>
                   <div className={styles.entryTopRow}>
-                    <h4 className={styles.entryRole}>
-                      <a
-                        href="https://school-management-system-web.yimlemeng.workers.dev"
-                        target="_blank"
-                        rel="noreferrer"
-                        className={styles.projectTitleLink}
-                      >
-                        School Management System
-                      </a>
-                    </h4>
-                    <span className={styles.techBadge}>Spring Boot | React JS</span>
+                    <div className={styles.projectHeaderLeft}>
+                      <h4 className={styles.entryRole}>
+                        <a
+                          href="https://school-management-system-web.yimlemeng.workers.dev"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectTitleLink}
+                        >
+                          School Management System
+                        </a>
+                      </h4>
+                      <span className={styles.projectMetaLinks}>
+                        <a
+                          href="https://school-management-system-web.yimlemeng.workers.dev"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          Live Demo <ExternalLink size={8} />
+                        </a>
+                        <span className={styles.linkSep}>•</span>
+                        <a
+                          href="https://github.com/YimLemeng/School-management-system"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={styles.projectMicroLink}
+                        >
+                          GitHub <ExternalLink size={8} />
+                        </a>
+                      </span>
+                    </div>
+                    <span className={styles.techBadge}>Spring Boot | PostgreSQL</span>
                   </div>
                   <p className={styles.entrySub}>
                     {isKhmer ? 'ប្រព័ន្ធគ្រប់គ្រងសាលារៀន Web Management System' : 'Web-Based Academic Management System'}

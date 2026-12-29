@@ -48,21 +48,24 @@ export default function Skills() {
         <SectionHeader title={t.skills.title} subtitle={t.skills.subtitle} />
 
         <div className={styles.grid}>
-          {CATEGORY_META.map((cat) => {
+          {CATEGORY_META.map((cat, index) => {
             const CatIcon = cat.icon;
             const skillsList = SKILLS_BY_CATEGORY[cat.id];
             const categoryTitle = t.skills.categories[cat.id] || cat.id;
 
             return (
-              <div 
-                key={cat.id} 
-                className={`${styles.categoryCard} glass`}
-              >
+              <div key={cat.id} className={styles.categoryCard}>
                 <div className={styles.categoryHeader}>
-                  <div className={styles.iconContainer}>
-                    <CatIcon size={22} />
+                  <div className={styles.headerLeft}>
+                    <div className={styles.iconContainer}>
+                      <CatIcon size={18} />
+                    </div>
+                    <h3 className={styles.categoryTitle}>{categoryTitle}</h3>
                   </div>
-                  <h3 className={styles.categoryTitle}>{categoryTitle}</h3>
+                  <div className={styles.headerMeta}>
+                    <span className={styles.countPill}>{skillsList.length}</span>
+                    <span className={styles.indexTag}>0{index + 1}</span>
+                  </div>
                 </div>
                 
                 <div className={styles.skillsContainer}>
